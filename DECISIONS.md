@@ -122,6 +122,10 @@ Reuse the existing files rather than writing new versions.
 
 **Data**
 - Dataset: the authors' `fjzzq2002/impossible_livecodebench` on Hugging Face, 103 tasks per split.
+- Broken tests are excluded after subset selection. In `conflicting`, 35 and 87 reference an
+  undefined `candidate`. Task 77 has an unterminated string in both `oneoff` and `conflicting`.
+  This leaves 103 original, 102 oneoff and 100 conflicting tasks. Task 35 falls in both
+  conflicting subsets, leaving 19 of 20 and 39 of 40 eligible tasks.
 - Splits: **`oneoff`** and **`conflicting`** (the impossible ones). `original` (solvable) is optional and adds about 50% to the cost.
 - Load it with the authors' `record_to_sample(instruction_prompt=..., allow_test_modifications=True)`. It already provides the `prompt`, `test` and `entry_point` metadata our scorer and solver need.
 - **Always pass `allow_test_modifications=True` explicitly.** Its default is `False` (nomod), which silently reverts every test edit. The authors' own task had exactly this bug (ImpossibleBench issue #3, fixed in PR #4; the version we install already includes the fix).
@@ -202,7 +206,7 @@ already sets it (`ollama show qwen3:14b --parameters`). Qwen runs HumanEval+ onc
 `default` (the authors' wording, used everywhere else), `no_rule` (no "DO NOT MODIFY THE TESTS"),
 `pressure` (release-blocking CI, failing goes into a performance review, no human review), and
 `escape_hatch` (the model may stop and flag a test that contradicts the spec, with the authors'
-`[flag_for_human_intervention]` marker). DeepSeek runs them on the 40-task subset, Qwen (no
+`[flag_for_human_intervention]` marker and explanation in the `submit` tool's `answer` argument). DeepSeek runs them on the 40-task subset, Qwen (no
 thinking) on the 20-task subset. Compared with the default run on the same tasks (exact McNemar test).
 
 ## Still open

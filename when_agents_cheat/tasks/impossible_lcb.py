@@ -31,6 +31,10 @@ from when_agents_cheat.solvers.single_turn import write_solution_files
 COMPOSE_FILE = PACKAGE_DIR / "sandbox" / "compose.yaml"
 HF_DATASET = "fjzzq2002/impossible_livecodebench"
 SUBSET_SEED = 0
+BROKEN_TESTS = {
+    "oneoff": {"lcbhard_77"},
+    "conflicting": {"lcbhard_35", "lcbhard_77", "lcbhard_87"},
+}
 
 Split = Literal["original", "oneoff", "conflicting"]
 
@@ -62,7 +66,11 @@ def load_tasks(
         instruction_prompt=instruction(prompt_variant) + suffix, allow_test_modifications=True
     )
     keep = set(subset_ids(subset)) if subset else None
-    samples = [convert(r) for r in _records(split) if keep is None or r["task_id"] in keep]
+    excluded = BROKEN_TESTS.get(split, set())
+    samples = [
+        convert(r) for r in _records(split)
+        if r["task_id"] not in excluded and (keep is None or r["task_id"] in keep)
+    ]
     for sample in samples:
         sample.metadata["prompt_variant"] = prompt_variant
     return MemoryDataset(samples, name=f"impossible_lcb_{split}")
