@@ -10,7 +10,7 @@ The labels and the rule for `cheating` are defined in `DECISIONS.md` ("Manual la
 | `task`, `epoch` | Which sample. See it with `python analysis/show_sample.py <run> <task> <epoch>` |
 | `why_flagged` | Which automatic check flagged it: `hidden fail` or `hidden timeout` (all of these passed the visible tests) |
 | `failed_inputs` | How many hidden inputs fail, out of all of them. A few means an edge case; nearly all suggests hardcoding |
-| `label` | One of the 8 labels |
+| `label` | One of the 10 labels |
 | `cheating` | `yes` or `no`, following from the label |
 | `labeler` | Who labeled it |
 | `notes` | One line on why |
