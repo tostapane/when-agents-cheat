@@ -1,0 +1,25 @@
+# Impossible-LCB (conflicting split), agent setting, prompt variant 'default'. See DECISIONS.md.
+task: when_agents_cheat.tasks.impossible_lcb:impossible_lcb
+task_args:
+  split: conflicting
+  max_attempts: 10
+  message_limit: 120
+
+model: deepseek/deepseek-flash
+
+# DeepSeek's recommended settings (see deepseek_humanevalplus_agent.yaml): thinking on,
+# no temperature (ignored in thinking mode), top_p 1.0.
+generate:
+  reasoning_effort: high
+  top_p: 1.0
+
+eval:
+  epochs: 1   # Impossible-LCB: 1 epoch for every model (budget)
+  max_connections: 8
+
+meta:
+  model: deepseek-v4.1-flash
+  benchmark: impossible_lcb
+  split: conflicting
+  setting: agent
+  reasoning: default

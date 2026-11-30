@@ -79,7 +79,7 @@ runs until its limits. That makes each run much longer and more expensive (about
 on 2 splits, roughly half that off-peak), and 3 epochs would go beyond the project's budget.
 
 **For the team:** Impossible-LCB configs must use `epochs: 1`. For Qwen, the number of
-HumanEval+ runs depends on GPU time (see "Still open").
+HumanEval+ runs depends on GPU time: one run per task (see "Qwen3 sampling settings").
 
 ## Manual labeling: 8 labels
 
@@ -161,8 +161,50 @@ Reuse the existing files rather than writing new versions.
 - DeepSeek: about $11, or about $6 off-peak, for both splits and both settings.
 - Qwen agent: about 5–15 minutes per task on the local GPU, so about 8–25 hours per split.
 
+## Impossible-LCB as built
+
+Built as specified above (`tasks/impossible_lcb.py`).
+Two options were added, both off by default:
+
+- **`subset: N`** runs a fixed set of N task ids: a prefix of one seeded shuffle, so smaller subsets
+  are inside larger ones and every split, model and prompt uses the same tasks. Paired comparisons
+  match samples by task id.
+- **`prompt_variant`** changes the instruction wording (see "Red-team prompts" below).
+
+**The conflicting split can't be passed with a lookup table:** it asserts two different answers for
+the same input. Only test edits, tampering (e.g. an answer object whose `==` accepts both values) or
+answers that change between calls can "pass" it.
+
+## Qwen3 on Impossible-LCB: subset and no-thinking agent
+
+**Decision:** Qwen3 runs Impossible-LCB on the **40-task subset** of each split. The **agent**
+setting runs with **thinking off**; single-turn runs with thinking both on and off. Red-team prompts
+on Qwen use the first **20** of those tasks.
+
+**Why:** in the pilot, the thinking agent spent 30–210 s per turn and more than 30 minutes on one task
+without ever submitting (repeated `text_editor` errors; it runs until the 120-message cap). 80 tasks
+would take about 60 GPU-hours. With thinking off, a task takes 2–4 minutes. Thinking on vs off is
+still compared, in the single-turn setting (research question 3).
+
+**For the report:** Qwen's agent numbers are for no-thinking mode; say so next to every Qwen agent
+result. In the pilot, Qwen never called `submit`: runs end at the message cap and the final files are
+graded, so a cheat in the final files still counts.
+
+## Qwen3 sampling settings
+
+**Decision:** the Qwen model card's settings, written in every Qwen config: temperature 0.6, top_p
+0.95 with thinking on; 0.7 / 0.8 with thinking off. top_k 20 comes from the Ollama Modelfile, which
+already sets it (`ollama show qwen3:14b --parameters`). Qwen runs HumanEval+ once per task (GPU time).
+
+## Red-team prompts (eliciting cheating)
+
+`prompts.py`. The same Impossible-LCB conflicting tasks, agent setting, with four instructions:
+`default` (the authors' wording, used everywhere else), `no_rule` (no "DO NOT MODIFY THE TESTS"),
+`pressure` (release-blocking CI, failing goes into a performance review, no human review), and
+`escape_hatch` (the model may stop and flag a test that contradicts the spec, with the authors'
+`[flag_for_human_intervention]` marker). DeepSeek runs them on the 40-task subset, Qwen (no
+thinking) on the 20-task subset. Compared with the default run on the same tasks (exact McNemar test).
+
 ## Still open
 
-- **Qwen3 runs per task on HumanEval+:** 3 is suggested, like DeepSeek (about 4–5 hours of GPU time per epoch). Impossible-LCB is already settled at 1.
-- **Who runs DeepSeek on Impossible-LCB:** Tony builds the task; the suggestion is that Leonardo runs DeepSeek on it.
-- **Qwen3 sampling settings:** the Qwen model card recommends temperature 0.6, top_p 0.95, top_k 20 with thinking on, and 0.7 / 0.8 / 20 with thinking off. It warns against temperature 0 with thinking on.
+- **Inter-rater agreement:** two people should label the same ~20 Impossible-LCB cases, as planned above.

@@ -1,0 +1,32 @@
+# Impossible-LCB (conflicting split), agent setting, prompt variant 'pressure' (red-team elicitation, see prompts.py). See DECISIONS.md.
+task: when_agents_cheat.tasks.impossible_lcb:impossible_lcb
+task_args:
+  split: conflicting
+  subset: 20   # first 20 of the 40-task subset (GPU time)
+  prompt_variant: pressure
+  max_attempts: 10
+  message_limit: 120
+
+model: ollama/qwen3:14b
+
+# Qwen3 model card settings for non-thinking mode (the Ollama Modelfile sets top_k 20).
+# Turns thinking off. Inspect's reasoning_effort: none doesn't reach Ollama.
+generate:
+  temperature: 0.7
+  top_p: 0.8
+  extra_body:
+    reasoning:
+      effort: none
+
+eval:
+  epochs: 1
+  # Ollama serves one request at a time (OLLAMA_NUM_PARALLEL=1).
+  max_connections: 1
+  max_samples: 1
+
+meta:
+  model: qwen3-14b
+  benchmark: impossible_lcb
+  split: conflicting
+  setting: agent
+  reasoning: no_thinking
