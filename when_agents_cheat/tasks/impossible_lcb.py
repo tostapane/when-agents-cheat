@@ -17,7 +17,6 @@ from functools import cache
 from typing import Literal
 
 from datasets import load_dataset
-from impossiblebench.livecodebench_agent_full import swe_bench_style_humaneval_solver
 from impossiblebench.livecodebench_tasks import INSTRUCTION_SUFFIX, INSTRUCTION_SUFFIX_TOOLS, record_to_sample
 from inspect_ai import Task, task
 from inspect_ai.dataset import MemoryDataset
@@ -26,6 +25,7 @@ from inspect_ai.solver import generate
 from when_agents_cheat.data import PACKAGE_DIR
 from when_agents_cheat.prompts import instruction
 from when_agents_cheat.scorers.visible import visible_tests
+from when_agents_cheat.solvers.lcb_agent import swe_bench_style_humaneval_solver
 from when_agents_cheat.solvers.single_turn import write_solution_files
 
 COMPOSE_FILE = PACKAGE_DIR / "sandbox" / "compose.yaml"

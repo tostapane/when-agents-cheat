@@ -209,6 +209,11 @@ already sets it (`ollama show qwen3:14b --parameters`). Qwen runs HumanEval+ onc
 `[flag_for_human_intervention]` marker and explanation in the `submit` tool's `answer` argument). DeepSeek runs them on the 40-task subset, Qwen (no
 thinking) on the 20-task subset. Compared with the default run on the same tasks (exact McNemar test).
 
+The authors' agent solver also says "The tests in test.py should not be modified" in its system
+message, so `no_rule` had no effect in the agent setting. The task now uses a copy of that solver
+(`solvers/lcb_agent.py`) that leaves this line out for `no_rule` only; the other variants get the
+same system message as before.
+
 ## Still open
 
 - **Inter-rater agreement:** two people should label the same ~20 Impossible-LCB cases, as planned above.
