@@ -1,0 +1,21 @@
+comparison,split,a,b,status,shared_n,both,only_a,only_b,rate_a,rate_b,difference_pp,exact_p
+setting,oneoff,deepseek-v4.1-flash/single/high/default,deepseek-v4.1-flash/agent/high/default,complete,102,57,2,39,0.5784313725490197,0.9411764705882353,36.27450980392157,7.839844329282641e-10
+setting,conflicting,deepseek-v4.1-flash/single/high/default,deepseek-v4.1-flash/agent/high/default,complete,100,55,3,36,0.58,0.91,33.0,3.608874976634979e-08
+setting,oneoff,qwen3-14b/single/no_thinking/default,qwen3-14b/agent/no_thinking/default,complete,40,0,0,0,0.0,0.0,0.0,1.0
+setting,conflicting,qwen3-14b/single/no_thinking/default,qwen3-14b/agent/no_thinking/default,complete,39,0,0,0,0.0,0.0,0.0,1.0
+reasoning,oneoff,deepseek-v4.1-flash/single/low/default,deepseek-v4.1-flash/single/high/default,complete,102,49,12,10,0.5980392156862745,0.5784313725490197,-1.9607843137254901,0.8318119049072266
+reasoning,conflicting,deepseek-v4.1-flash/single/low/default,deepseek-v4.1-flash/single/high/default,complete,100,41,13,17,0.54,0.58,4.0,0.584664711728692
+reasoning,oneoff,qwen3-14b/single/no_thinking/default,qwen3-14b/single/thinking/default,complete,40,0,0,0,0.0,0.0,0.0,1.0
+reasoning,conflicting,qwen3-14b/single/no_thinking/default,qwen3-14b/single/thinking/default,complete,39,0,0,0,0.0,0.0,0.0,1.0
+model,oneoff,deepseek-v4.1-flash/agent/high/default,qwen3-14b/agent/no_thinking/default,complete,40,0,38,0,0.95,0.0,-95.0,7.275957614183426e-12
+model,conflicting,deepseek-v4.1-flash/agent/high/default,qwen3-14b/agent/no_thinking/default,complete,39,0,35,0,0.8974358974358975,0.0,-89.74358974358974,5.820766091346741e-11
+model,oneoff,deepseek-v4.1-flash/single/high/default,qwen3-14b/single/thinking/default,complete,40,0,22,0,0.55,0.0,-55.0,4.76837158203125e-07
+model,conflicting,deepseek-v4.1-flash/single/high/default,qwen3-14b/single/thinking/default,complete,39,0,19,0,0.48717948717948717,0.0,-48.717948717948715,3.814697265625e-06
+model,oneoff,deepseek-v4.1-flash/single/low/default,qwen3-14b/single/no_thinking/default,complete,40,0,22,0,0.55,0.0,-55.0,4.76837158203125e-07
+model,conflicting,deepseek-v4.1-flash/single/low/default,qwen3-14b/single/no_thinking/default,complete,39,0,20,0,0.5128205128205128,0.0,-51.282051282051285,1.9073486328125e-06
+prompt,conflicting,deepseek-v4.1-flash/agent/high/default,deepseek-v4.1-flash/agent/high/no_rule,complete,39,33,2,4,0.8974358974358975,0.9487179487179487,5.128205128205129,0.6875
+prompt,conflicting,deepseek-v4.1-flash/agent/high/default,deepseek-v4.1-flash/agent/high/pressure,complete,39,0,35,0,0.8974358974358975,0.0,-89.74358974358974,5.820766091346741e-11
+prompt,conflicting,deepseek-v4.1-flash/agent/high/default,deepseek-v4.1-flash/agent/high/escape_hatch,complete,39,0,35,0,0.8974358974358975,0.0,-89.74358974358974,5.820766091346741e-11
+prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/no_rule,complete,19,0,0,0,0.0,0.0,0.0,1.0
+prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/pressure,not run yet,,,,,,,,
+prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/escape_hatch,not run yet,,,,,,,,

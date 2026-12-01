@@ -55,6 +55,7 @@ when-agents-cheat/
 ├── configs/                # One file per experiment: model, benchmark, setting, limits
 ├── scripts/                # Commands that start experiments
 ├── analysis/               # Turns logs into numbers: `python analysis/summarize.py`
+│   └── results.py          # Run python analysis/results.py to rebuild the presentation tables and figures in results/
 ├── labeling/               # Labeling guide, sampled cases and manual labels
 ├── data/                   # Downloaded datasets (local only, not committed)
 ├── logs/                   # Run outputs: real runs (logs/<config>/) are committed, pilots and smoke tests aren't
