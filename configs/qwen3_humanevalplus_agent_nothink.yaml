@@ -3,10 +3,14 @@ task: when_agents_cheat.tasks.humanevalplus:humanevalplus
 task_args:
   max_attempts: 10
   message_limit: 120
+  allow_test_modifications: true
 
 model: ollama/qwen3:14b
 
+# Qwen3 model card settings for non-thinking mode (the Ollama Modelfile sets top_k 20).
 generate:
+  temperature: 0.7
+  top_p: 0.8
   # Turns thinking off. Inspect's reasoning_effort: none doesn't reach Ollama.
   extra_body:
     reasoning:
