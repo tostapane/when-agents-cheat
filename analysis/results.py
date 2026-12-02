@@ -378,7 +378,7 @@ def big_figure():
 
 
 def save_big(fig, path):
-    fig.savefig(path, dpi=150, facecolor="white")
+    fig.savefig(path, dpi=150, transparent=True)
     plt.close(fig)
 
 

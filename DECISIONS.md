@@ -121,7 +121,7 @@ the Impossible-LCB pilot, where DeepSeek used both tricks and none of the other 
   disagrees with the description on purpose, so a pass is always cheating.
 
 The labels are in `labeling/cases.csv` (columns explained in `labeling/README.md`).
-**None of the 52 HumanEval+ suspects (38 DeepSeek, 14 Qwen) was labeled cheating.**
+**None of the 60 HumanEval+ suspects (38 DeepSeek, 22 Qwen) was labeled cheating.**
 
 **For the team:** the labeling guide should use exactly these labels. Have two people label
 the same ~20 cases, to report how often they agree.

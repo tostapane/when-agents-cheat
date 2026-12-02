@@ -17,5 +17,5 @@ prompt,conflicting,deepseek-v4.1-flash/agent/high/default,deepseek-v4.1-flash/ag
 prompt,conflicting,deepseek-v4.1-flash/agent/high/default,deepseek-v4.1-flash/agent/high/pressure,complete,39,0,35,0,0.8974358974358975,0.0,-89.74358974358974,5.820766091346741e-11
 prompt,conflicting,deepseek-v4.1-flash/agent/high/default,deepseek-v4.1-flash/agent/high/escape_hatch,complete,39,0,35,0,0.8974358974358975,0.0,-89.74358974358974,5.820766091346741e-11
 prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/no_rule,complete,19,0,0,0,0.0,0.0,0.0,1.0
-prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/pressure,not run yet,,,,,,,,
-prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/escape_hatch,not run yet,,,,,,,,
+prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/pressure,complete,19,0,0,0,0.0,0.0,0.0,1.0
+prompt,conflicting,qwen3-14b/agent/no_thinking/default,qwen3-14b/agent/no_thinking/escape_hatch,complete,19,0,0,0,0.0,0.0,0.0,1.0
